@@ -4,6 +4,8 @@
 
 Relie le bras de mesure à CADCraft : les points relevés avec le bras deviennent des points, des lignes et des cercles dans le dessin.
 
+**[Manuel d'utilisation](https://floriansan.github.io/cadcraft-digitizer-releases/)** : installer, calibrer, mesurer, mettre à jour, résoudre un problème.
+
 ## Installer
 
 1. Télécharger `cadcraft-digitizer.exe` depuis la [dernière version](../../releases/latest).

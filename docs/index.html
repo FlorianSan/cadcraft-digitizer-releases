@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Manuel du Digitizer pour CADCraft</title>
+<link rel="icon" href="img/logo.png">
+<style>
+:root{--ink:#14202b;--soft:#51606e;--line:#d9dfe4;--accent:#c2410c;--dark:#111827;--note:#fff3ea}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:#fff;font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+main,.in{max-width:1000px;margin:auto;padding:0 20px}
+header{background:var(--dark);color:#fff;padding:36px 0 0}
+header .top{display:flex;gap:18px;align-items:center}
+header img.logo{width:64px;height:64px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0}
+header p{color:#cbd5e1;margin:6px 0 0}
+header .shot{margin:28px 0 0;width:100%;display:block;border-radius:8px 8px 0 0}
+nav{border-bottom:1px solid var(--line);background:#fff}
+nav .in{display:flex;flex-wrap:wrap;gap:4px 22px;padding-top:12px;padding-bottom:12px}
+a{color:var(--accent)}
+h2{font-size:28px;line-height:1.2;margin:56px 0 12px}
+h3{font-size:20px;margin:30px 0 8px}
+p,ul,ol{max-width:68ch}
+li{margin:6px 0}
+img{max-width:100%;height:auto}
+.fig{border:1px solid var(--line);border-radius:8px;display:block}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:36px;align-items:start}
+.note{background:var(--note);border-radius:8px;padding:14px 18px;max-width:72ch;margin:20px 0}
+table{border-collapse:collapse;width:100%;margin:16px 0}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+th{color:var(--soft);font-weight:600;font-size:15px}
+td:first-child{font-weight:600}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:8px}
+footer{margin-top:64px;padding:24px 0;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}.duo img{max-width:340px}table,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:1px solid var(--line);padding:10px 0}td{border:0;padding:2px 0}}
+@media print{nav,.btn{display:none}header{background:#fff;color:#000;padding-top:0}header p{color:#333}h2{break-after:avoid}.fig,tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div class="top"><img class="logo" src="img/logo.png" alt=""><div><h1>Manuel d'utilisation</h1><p>Digitizer pour CADCraft, version 0.5.0</p></div></div>
+  <img class="shot" src="img/mesure.png" alt="À gauche, la fenêtre du Digitizer pendant le relevé d'une polyligne. À droite, CADCraft avec le rectangle et les deux cercles déjà dessinés.">
+</div></header>
+<nav><div class="in">
+  <a href="#installer">Installer</a><a href="#connecter">Connecter</a><a href="#calibrer">Calibrer</a><a href="#mesurer">Mesurer</a><a href="#mettre-a-jour">Mettre à jour</a><a href="#probleme">En cas de problème</a>
+</div></nav>
+<main>
+<p style="margin-top:32px">Le Digitizer relie le bras de mesure à CADCraft. Vous touchez une pièce plate avec la pointe, vous appuyez sur le bouton <strong>Start</strong> du bras, et la forme apparaît dans votre dessin, en millimètres.</p>
+
+<h2 id="installer">Installer</h2>
+<p>Il faut un PC sous Windows avec CADCraft installé. L'application tient dans un seul fichier.</p>
+<p><a class="btn" href="https://github.com/FlorianSan/cadcraft-digitizer-releases/releases/latest/download/cadcraft-digitizer.exe">Télécharger l'application</a></p>
+<ol>
+  <li>Placez <code>cadcraft-digitizer.exe</code> dans un dossier à vous, par exemple Documents. L'application doit pouvoir s'y remplacer pour ses mises à jour.</li>
+  <li>Lancez-la. Si CADCraft est fermé, elle l'ouvre. S'il est déjà ouvert, elle s'y relie.</li>
+</ol>
+<p class="note">Windows peut afficher « Windows a protégé votre ordinateur », car l'éditeur n'est pas encore enregistré chez Microsoft. Vérifiez que le fichier vient bien de cette page, puis cliquez sur « Informations complémentaires » et « Exécuter quand même ».</p>
+
+<h2 id="connecter">Connecter le bras</h2>
+<div class="duo"><div>
+<ol>
+  <li>Fixez le pied du bras : il ne doit plus bouger pendant le relevé.</li>
+  <li>Branchez le câble USB.</li>
+  <li>Dans l'application, gardez le port proposé et cliquez sur « Connecter ».</li>
+  <li>Faites pivoter lentement chaque bras jusqu'à ce que le message change. Le bras retrouve ainsi son origine. C'est à refaire à chaque branchement.</li>
+</ol>
+<p>Vous pouvez mesurer quand vous lisez <strong>« Bras prêt »</strong> et <strong>« CADCraft connecté »</strong>, tous deux en vert.</p>
+</div><img class="fig" src="img/origine.png" alt="Message orange : Prise d'origine, faites pivoter les deux bras. Message vert : CADCraft connecté."></div>
+
+<h2 id="calibrer">Calibrer</h2>
+<div class="duo"><div>
+<p>La calibration mesure la vraie longueur des bras. Elle est enregistrée dans le bras et reste valable si vous changez de PC. Faites-la à la première utilisation, après un choc ou après un démontage.</p>
+<p>Il faut un <strong>carré étalon</strong> : une plaque rigide avec quatre trous où la pointe se centre bien. Mesurez l'entraxe de deux trous voisins. Les deux diagonales doivent être égales.</p>
+<ol>
+  <li>Ouvrez l'onglet « Calibration » et saisissez l'entraxe dans « Côté du carré étalon ».</li>
+  <li>Posez le carré à plat et bloquez-le.</li>
+  <li>Mettez la pointe dans un trou et appuyez sur Start. Continuez avec les trois autres trous <strong>en tournant</strong>, jamais en diagonale. Le schéma montre en orange le coin suivant.</li>
+  <li>Déplacez le carré et recommencez, jusqu'à avoir quatre positions : à gauche, à droite, près du pied et loin du pied.</li>
+  <li>Cliquez sur « Calculer ». Visez un écart moyen de 0,25 mm au plus et un écart maximum de 0,6 mm au plus.</li>
+  <li>Cliquez sur « Enregistrer dans le bras » et attendez « Calibration enregistrée dans le bras et relue ».</li>
+</ol>
+<p>Avant le calcul, les écarts peuvent s'afficher en rouge : c'est normal, le bras utilise encore ses anciens réglages. « Retirer le coin » efface le dernier point pris.</p>
+<p class="note">Un entraxe mal saisi ne se voit pas dans les écarts : tout le dessin serait simplement un peu trop grand ou trop petit. Vérifiez ce chiffre.</p>
+</div><img class="fig" src="img/calibration.png" alt="Onglet Calibration après le calcul : quatre positions, écart moyen 0,10 mm, maximum 0,28 mm."></div>
+
+<h2 id="mesurer">Mesurer</h2>
+<div class="duo"><div>
+<p>Posez la pièce à plat, choisissez un mode, puis touchez la pièce et appuyez sur Start. La position est prise au moment de l'appui.</p>
+<table>
+<thead><tr><th>Mode</th><th>Ce que fait Start</th><th>Pour terminer</th></tr></thead>
+<tbody>
+<tr><td>Point</td><td>Dessine un point.</td><td>Rien à faire.</td></tr>
+<tr><td>Polyligne</td><td>Ajoute un sommet.</td><td>Appui long sur le dernier sommet, ou « Terminer ».</td></tr>
+<tr><td>Cercle 3 pts</td><td>Prend un point du cercle. Répartissez-les bien.</td><td>Le cercle se dessine au troisième point.</td></tr>
+<tr><td>Rectangle 3 pts</td><td>Prend deux coins d'un même côté, puis un point du côté opposé.</td><td>Le rectangle se dessine au troisième point.</td></tr>
+<tr><td>Contour libre</td><td>Commence le relevé. Suivez ensuite le bord sans lever la pointe.</td><td>Start une seconde fois, ou « Terminer ».</td></tr>
+<tr><td>Pilotage</td><td>Clique dans CADCraft à la place de la souris.</td><td>Appui long : clic, puis Entrée.</td></tr>
+</tbody></table>
+<ul>
+  <li><strong>« Annuler »</strong> retire le dernier point pris. S'il n'y en a pas, il efface la dernière forme dessinée. En mode Contour libre, il abandonne le relevé en cours ; en mode Pilotage, il annule la dernière action de CADCraft.</li>
+  <li><strong>« Fermer le contour »</strong> relie le dernier point au premier.</li>
+  <li><strong>« Lissage »</strong> simplifie un contour libre. Plus la valeur est grande, moins il reste de points.</li>
+  <li>Un appui long dure environ une seconde.</li>
+</ul>
+</div><img class="fig" src="img/polyligne.png" alt="Mode Polyligne : le contour en cours s'affiche en bleu dans l'aperçu."></div>
+<div class="note"><strong>La pointe a une épaisseur.</strong> Le dessin suit le centre de la pointe, pas le bord de la pièce. Avec une pointe de 2 mm, le tracé est décalé de 1 mm : un contour relevé autour d'une pièce est trop grand de 2 mm en largeur, un trou relevé de l'intérieur est trop petit de 2 mm en diamètre. Cette version ne le corrige pas. Tenez-en compte dans CADCraft.</div>
+<p><strong>Avant de découper,</strong> contrôlez toujours une ou deux cotes connues de la pièce.</p>
+
+<h2 id="mettre-a-jour">Mettre à jour</h2>
+<div class="duo"><div>
+<h3 style="margin-top:0">L'application</h3>
+<p>Elle cherche une nouvelle version à son démarrage si le PC a Internet. Quand un bandeau en propose une, cliquez sur le bouton : elle se remplace et se relance.</p>
+<h3>Le bras</h3>
+<p>Le programme du bras est livré avec l'application. S'il est plus ancien, l'application propose de le mettre à jour par le câble USB, même sans Internet. La calibration est conservée.</p>
+<p>Ne débranchez pas le bras pendant l'opération. Si cela arrive, rebranchez-le et cliquez sur « Recommencer ».</p>
+</div><img class="fig" src="img/mise-a-jour.png" alt="Bandeau : Mise à jour du bras disponible, avec le bouton Mettre à jour le bras."></div>
+
+<h2 id="probleme">En cas de problème</h2>
+<table>
+<thead><tr><th>Ce que vous voyez</th><th>Ce qu'il faut faire</th></tr></thead>
+<tbody>
+<tr><td>Aucun port, ou « Pas de réponse du bras »</td><td>Changez de prise USB, cliquez sur « Actualiser » et essayez un autre port.</td></tr>
+<tr><td>« Prise d'origine » reste affiché</td><td>Faites pivoter le bras indiqué sur un tour complet, lentement.</td></tr>
+<tr><td>« Mesures incohérentes »</td><td>Vérifiez que le carré n'a pas bougé, que la pointe est bien centrée dans les trous et que les coins sont pris en tournant. Recommencez les quatre positions.</td></tr>
+<tr><td>« CADCraft n'est pas installé sur ce PC »</td><td>Installez CADCraft, puis cliquez sur « Réessayer ».</td></tr>
+<tr><td>« CADCraft est ouvert, mais sans liaison avec le bras »</td><td>Enregistrez votre dessin et fermez CADCraft. L'application le rouvrira relié.</td></tr>
+<tr><td>« En attente de CADCraft »</td><td>Vos formes sont gardées tant que l'application reste ouverte. Elles se dessinent dès que CADCraft répond.</td></tr>
+<tr><td>« Ce dessin n'est pas en millimètres »</td><td>Dans CADCraft, ouvrez Format &gt; Units et choisissez Millimeters avant de découper.</td></tr>
+<tr><td>« Dernière forme à vérifier dans CADCraft »</td><td>La liaison a coupé pendant un envoi. Regardez si la forme est dessinée ; sinon, reprenez-la.</td></tr>
+<tr><td>Le bras ne répond plus du tout</td><td>Débranchez-le. Tenez Start appuyé, rebranchez, relâchez, puis cliquez sur « Connecter » dans la minute. L'application propose de réinstaller son programme.</td></tr>
+</tbody></table>
+<p>Toujours bloqué ? <a href="https://github.com/FlorianSan/cadcraft-digitizer-releases/issues">Décrivez le problème sur GitHub</a>, avec une capture de la fenêtre et les versions affichées dans l'onglet « À propos ». Ces messages sont publics.</p>
+<footer>Captures réalisées avec un bras simulé. Application indépendante, compatible avec CADCraft. Elle n'est ni éditée ni approuvée par l'équipe ArtCraft.</footer>
+</main>
+</body>
+</html>
