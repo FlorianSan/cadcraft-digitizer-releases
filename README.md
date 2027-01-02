@@ -9,7 +9,7 @@ Relie le bras de mesure à CADCraft : les points relevés avec le bras deviennen
 ## Installer
 
 1. Télécharger `cadcraft-digitizer.exe` depuis la [dernière version](../../releases/latest).
-2. Le placer dans un dossier à vous, par exemple Documents, puis le lancer. Il n'y a rien d'autre à installer.
+2. L'ouvrir et cliquer sur « Installer ». Un raccourci « Digitizer » apparaît sur le bureau et dans le menu Démarrer.
 3. Brancher le bras en USB. CADCraft doit être installé sur le PC ; il s'ouvre tout seul.
 
 ## Mises à jour

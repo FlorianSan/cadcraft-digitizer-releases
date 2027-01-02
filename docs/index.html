@@ -40,7 +40,7 @@ footer{margin-top:64px;padding:24px 0;border-top:1px solid var(--line);color:var
 </head>
 <body>
 <header><div class="in">
-  <div class="top"><img class="logo" src="img/logo.png" alt=""><div><h1>Manuel d'utilisation</h1><p>Digitizer pour CADCraft, version 0.5.1</p></div></div>
+  <div class="top"><img class="logo" src="img/logo.png" alt=""><div><h1>Manuel d'utilisation</h1><p>Digitizer pour CADCraft, version 0.5.2</p></div></div>
   <img class="shot" src="img/mesure.png" alt="À gauche, la fenêtre du Digitizer pendant le relevé d'une polyligne. À droite, CADCraft avec le rectangle et les deux cercles déjà dessinés.">
 </div></header>
 <nav><div class="in">
@@ -53,9 +53,11 @@ footer{margin-top:64px;padding:24px 0;border-top:1px solid var(--line);color:var
 <p>Il faut un PC sous Windows avec CADCraft installé. L'application tient dans un seul fichier.</p>
 <p><a class="btn" href="https://github.com/FlorianSan/cadcraft-digitizer-releases/releases/latest/download/cadcraft-digitizer.exe">Télécharger l'application</a></p>
 <ol>
-  <li>Placez <code>cadcraft-digitizer.exe</code> dans un dossier à vous, par exemple Documents. L'application doit pouvoir s'y remplacer pour ses mises à jour.</li>
-  <li>Lancez-la. Si CADCraft est fermé, elle l'ouvre. S'il est déjà ouvert, elle s'y relie.</li>
+  <li>Ouvrez <code>cadcraft-digitizer.exe</code> et cliquez sur « Installer ». Aucun droit administrateur n'est nécessaire.</li>
+  <li>L'application s'ouvre. Ensuite, lancez-la avec le raccourci <strong>Digitizer</strong> du bureau ou du menu Démarrer.</li>
+  <li>Si CADCraft est fermé, elle l'ouvre. S'il est déjà ouvert, elle s'y relie.</li>
 </ol>
+<p>Vous pouvez ensuite supprimer le fichier téléchargé. Pour retirer l'application, ouvrez les Paramètres de Windows, puis Applications, et cherchez Digitizer.</p>
 <p class="note">Windows peut afficher « Windows a protégé votre ordinateur », car l'éditeur n'est pas encore enregistré chez Microsoft. Vérifiez que le fichier vient bien de cette page, puis cliquez sur « Informations complémentaires » et « Exécuter quand même ».</p>
 
 <h2 id="connecter">Connecter le bras</h2>
@@ -122,6 +124,7 @@ footer{margin-top:64px;padding:24px 0;border-top:1px solid var(--line);color:var
 <table>
 <thead><tr><th>Ce que vous voyez</th><th>Ce qu'il faut faire</th></tr></thead>
 <tbody>
+<tr><td>« Digitizer est ouvert : fermez-le, puis recommencez »</td><td>Fermez toutes les fenêtres de Digitizer avant de l'installer ou de le réinstaller.</td></tr>
 <tr><td>« Bras introuvable », ou « Périphérique USB inconnu » dans Windows</td><td>Vérifiez le câble, puis branchez le bras sur un autre port USB du PC, sans concentrateur, et cliquez sur « Actualiser ». Si aucun port ne marche, redémarrez le PC. La calibration reste dans le bras.</td></tr>
 <tr><td>« Pas de réponse du bras »</td><td>Ce port n'est pas celui du bras : choisissez-en un autre dans la liste.</td></tr>
 <tr><td>« COM… est déjà utilisé par un autre logiciel »</td><td>Fermez l'autre logiciel qui utilise ce port, puis cliquez sur « Connecter ».</td></tr>
